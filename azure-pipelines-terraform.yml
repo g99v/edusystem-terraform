@@ -1,0 +1,141 @@
+trigger:
+  branches:
+    include:
+      - main
+
+pr:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  TF_VERSION: 1.17.2
+  TF_WORKING_DIR: edusystem-export
+  TF_STATE_RG: rg-edusystem-tfstate
+  TF_STATE_SA: edusystemtfstate
+  TF_STATE_CONTAINER: tfstate
+  TF_STATE_KEY: edusystem/prod/terraform.tfstate
+
+stages:
+  - stage: Validate
+    displayName: Validate
+    jobs:
+      - job: validate
+        displayName: Format and validate
+        steps:
+          - task: TerraformInstaller@1
+            displayName: Install Terraform
+            inputs:
+              terraformVersion: $(TF_VERSION)
+
+          - script: terraform fmt -check -recursive
+            displayName: terraform fmt
+            workingDirectory: $(TF_WORKING_DIR)
+
+          - script: |
+              terraform init -backend=false -input=false
+              terraform validate
+            displayName: terraform validate
+            workingDirectory: $(TF_WORKING_DIR)
+
+  - stage: Plan
+    displayName: Plan
+    dependsOn: Validate
+    jobs:
+      - job: plan
+        displayName: Terraform plan
+        steps:
+          - task: TerraformInstaller@1
+            displayName: Install Terraform
+            inputs:
+              terraformVersion: $(TF_VERSION)
+
+          - task: AzureCLI@2
+            displayName: terraform plan
+            inputs:
+              azureSubscription: terraform-edusystem-prod
+              scriptType: bash
+              scriptLocation: inlineScript
+              addSpnToEnvironment: true
+              workingDirectory: $(TF_WORKING_DIR)
+              inlineScript: |
+                set -euo pipefail
+                export TF_IN_AUTOMATION=true
+
+                export ARM_CLIENT_ID=$servicePrincipalId
+                export ARM_TENANT_ID=$tenantId
+                export ARM_OIDC_TOKEN=$idToken
+                export ARM_USE_OIDC=true
+                export ARM_SUBSCRIPTION_ID=$(az account show --query id -o tsv)
+
+                terraform version
+
+                terraform init \
+                  -input=false \
+                  -backend-config=backend/prod.backend.hcl \
+                  -backend-config="use_oidc=true" \
+                  -backend-config="use_cli=false" \
+                  -backend-config="ado_pipeline_service_connection_id=$AZURESUBSCRIPTION_SERVICE_CONNECTION_ID"
+
+                terraform plan \
+                  -input=false \
+                  -out=$(Pipeline.Workspace)/tfplan
+
+          - publish: $(Pipeline.Workspace)/tfplan
+            artifact: tfplan
+
+  - stage: Apply
+    displayName: Apply
+    dependsOn: Plan
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    jobs:
+      - deployment: apply
+        displayName: Terraform apply
+        environment: edusystem-infra-prod
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+
+                - download: current
+                  artifact: tfplan
+
+                - task: TerraformInstaller@1
+                  displayName: Install Terraform
+                  inputs:
+                    terraformVersion: $(TF_VERSION)
+
+                - task: AzureCLI@2
+                  displayName: terraform apply
+                  inputs:
+                    azureSubscription: terraform-edusystem-prod
+                    scriptType: bash
+                    scriptLocation: inlineScript
+                    addSpnToEnvironment: true
+                    workingDirectory: $(TF_WORKING_DIR)
+                    inlineScript: |
+                      set -euo pipefail
+                      export TF_IN_AUTOMATION=true
+
+                      export ARM_CLIENT_ID=$servicePrincipalId
+                      export ARM_TENANT_ID=$tenantId
+                      export ARM_OIDC_TOKEN=$idToken
+                      export ARM_USE_OIDC=true
+                      export ARM_SUBSCRIPTION_ID=$(az account show --query id -o tsv)
+
+                      terraform version
+
+                      terraform init \
+                        -input=false \
+                        -backend-config=backend/prod.backend.hcl \
+                        -backend-config="use_oidc=true" \
+                        -backend-config="use_cli=false" \
+                        -backend-config="ado_pipeline_service_connection_id=$AZURESUBSCRIPTION_SERVICE_CONNECTION_ID"
+
+                      terraform apply \
+                        -input=false \
+                        $(Pipeline.Workspace)/tfplan/tfplan

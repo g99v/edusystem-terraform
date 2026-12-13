@@ -1,0 +1,77 @@
+{
+	"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/my-rg/providers/Microsoft.Compute/sshPublicKeys/edusystem-vm_key": {
+		"resource_id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/my-rg/providers/Microsoft.Compute/sshPublicKeys/edusystem-vm_key",
+		"resource_type": "azurerm_ssh_public_key",
+		"resource_name": "res-1"
+	},
+	"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/my-rg/providers/Microsoft.Compute/sshPublicKeys/myVM_key": {
+		"resource_id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/my-rg/providers/Microsoft.Compute/sshPublicKeys/myVM_key",
+		"resource_type": "azurerm_ssh_public_key",
+		"resource_name": "res-2"
+	},
+	"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/my-rg/providers/Microsoft.Compute/virtualMachines/edusystem-vm": {
+		"resource_id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/my-rg/providers/Microsoft.Compute/virtualMachines/edusystem-vm",
+		"resource_type": "azurerm_linux_virtual_machine",
+		"resource_name": "res-1"
+	},
+	"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/my-rg/providers/Microsoft.ContainerRegistry/registries/edusystemacr": {
+		"resource_id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/my-rg/providers/Microsoft.ContainerRegistry/registries/edusystemacr",
+		"resource_type": "azurerm_container_registry",
+		"resource_name": "res-1"
+	},
+	"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/my-rg/providers/Microsoft.DBforPostgreSQL/flexibleServers/edusystem-db": {
+		"resource_id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/my-rg/providers/Microsoft.DBforPostgreSQL/flexibleServers/edusystem-db",
+		"resource_type": "azurerm_postgresql_flexible_server",
+		"resource_name": "res-1"
+	},
+	"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/my-rg/providers/Microsoft.Insights/actiongroups/VMI-ActionGroup-edusystem-vm": {
+		"resource_id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/my-rg/providers/Microsoft.Insights/actionGroups/VMI-ActionGroup-edusystem-vm",
+		"resource_type": "azurerm_monitor_action_group",
+		"resource_name": "res-1"
+	},
+	"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/my-rg/providers/Microsoft.Insights/metricalerts/VM Availability - edusystem-vm": {
+		"resource_id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/my-rg/providers/Microsoft.Insights/metricAlerts/VM Availability - edusystem-vm",
+		"resource_type": "azurerm_monitor_metric_alert",
+		"resource_name": "res-1"
+	},
+	"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/my-rg/providers/Microsoft.Network/networkInterfaces/edusystem-vm653": {
+		"resource_id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/my-rg/providers/Microsoft.Network/networkInterfaces/edusystem-vm653",
+		"resource_type": "azurerm_network_interface",
+		"resource_name": "res-1"
+	},
+	"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/my-rg/providers/Microsoft.Network/networkInterfaces/edusystem-vm653/networkSecurityGroups/L3N1YnNjcmlwdGlvbnMvMDRlZGFlMGItYTJmOC00NDE5LWIyYWUtNmYyOGU1MDI4MGU3L3Jlc291cmNlR3JvdXBzL215LXJnL3Byb3ZpZGVycy9NaWNyb3NvZnQuTmV0d29yay9uZXR3b3JrU2VjdXJpdHlHcm91cHMvZWR1c3lzdGVtLXZtLW5zZw==": {
+		"resource_id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/my-rg/providers/Microsoft.Network/networkInterfaces/edusystem-vm653|/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/my-rg/providers/Microsoft.Network/networkSecurityGroups/edusystem-vm-nsg",
+		"resource_type": "azurerm_network_interface_security_group_association",
+		"resource_name": "res-1"
+	},
+	"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/my-rg/providers/Microsoft.Network/networkSecurityGroups/edusystem-vm-nsg": {
+		"resource_id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/my-rg/providers/Microsoft.Network/networkSecurityGroups/edusystem-vm-nsg",
+		"resource_type": "azurerm_network_security_group",
+		"resource_name": "res-1"
+	},
+	"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/my-rg/providers/Microsoft.Network/networkSecurityGroups/myVM-nsg": {
+		"resource_id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/my-rg/providers/Microsoft.Network/networkSecurityGroups/myVM-nsg",
+		"resource_type": "azurerm_network_security_group",
+		"resource_name": "res-2"
+	},
+	"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/my-rg/providers/Microsoft.Network/privateDnsZones/edusystem-db.private.postgres.database.azure.com": {
+		"resource_id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/my-rg/providers/Microsoft.Network/privateDnsZones/edusystem-db.private.postgres.database.azure.com",
+		"resource_type": "azurerm_private_dns_zone",
+		"resource_name": "res-1"
+	},
+	"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/my-rg/providers/Microsoft.Network/privateDnsZones/edusystem-db.private.postgres.database.azure.com/virtualNetworkLinks/xaxj2zgbwbkx2": {
+		"resource_id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/my-rg/providers/Microsoft.Network/privateDnsZones/edusystem-db.private.postgres.database.azure.com/virtualNetworkLinks/xaxj2zgbwbkx2",
+		"resource_type": "azurerm_private_dns_zone_virtual_network_link",
+		"resource_name": "res-1"
+	},
+	"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/my-rg/providers/Microsoft.Network/publicIPAddresses/edusystem-vm-ip": {
+		"resource_id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/my-rg/providers/Microsoft.Network/publicIPAddresses/edusystem-vm-ip",
+		"resource_type": "azurerm_public_ip",
+		"resource_name": "res-1"
+	},
+	"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/my-rg/providers/Microsoft.Network/virtualNetworks/my-rg-vnet-denmarkeast": {
+		"resource_id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/my-rg/providers/Microsoft.Network/virtualNetworks/my-rg-vnet-denmarkeast",
+		"resource_type": "azurerm_virtual_network",
+		"resource_name": "res-1"
+	}
+}
